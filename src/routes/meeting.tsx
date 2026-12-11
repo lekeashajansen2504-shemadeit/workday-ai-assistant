@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
-import { askAIJson } from "@/lib/ai";
+import { useAI } from "@/lib/ai";
+import { MEETING_SCHEMA } from "@/lib/schemas";
 
 export const Route = createFileRoute("/meeting")({
   head: () => ({
@@ -30,6 +31,7 @@ function toText(r: Result) {
 }
 
 function MeetingPage() {
+  const { askJson } = useAI();
   const [notes, setNotes] = useState("");
   const [res, setRes] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
@@ -38,9 +40,10 @@ function MeetingPage() {
   const run = async () => {
     setLoading(true); setError(null);
     try {
-      const r = await askAIJson<Partial<Result>>(
-        'You summarise meeting notes for busy professionals. Return JSON: {"summary": string (a clear 3-6 sentence paragraph), "decisions": string[], "actions": [{"task": string, "owner": string, "deadline": string}]}. Only extract what the notes support. Use "Unassigned" or "Not specified" when an owner or deadline is missing.',
+      const r = await askJson<Partial<Result>>(
+        'You summarise meeting notes for busy professionals. Write a clear 3-6 sentence summary, list the key decisions, and list every action item with the person responsible and its deadline. Only extract what the notes support. Use "Unassigned" or "Not specified" when an owner or deadline is missing.',
         notes,
+        MEETING_SCHEMA,
       );
       setRes({ summary: r.summary ?? "", decisions: r.decisions ?? [], actions: r.actions ?? [] });
     } catch (e) { setError(e); } finally { setLoading(false); }

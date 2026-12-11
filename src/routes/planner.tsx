@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
-import { askAIJson } from "@/lib/ai";
+import { useAI } from "@/lib/ai";
+import { PLAN_SCHEMA } from "@/lib/schemas";
 
 export const Route = createFileRoute("/planner")({
   head: () => ({
@@ -35,6 +36,7 @@ const prioClass = (p: string) => {
 };
 
 function PlannerPage() {
+  const { askJson } = useAI();
   const [tasks, setTasks] = useState("");
   const [mode, setMode] = useState<"Daily" | "Weekly">("Daily");
   const [hours, setHours] = useState("09:00 – 17:00");
@@ -46,9 +48,10 @@ function PlannerPage() {
     setLoading(true); setError(null);
     try {
       const today = new Date().toDateString();
-      const r = await askAIJson<Partial<Plan>>(
-        `You are a productivity coach. Build a realistic ${mode.toLowerCase()} schedule. Prioritise with the Eisenhower matrix (urgent/important). Include short breaks, estimate realistic durations, and suggest a deadline for each task. Return JSON: {"overview": string (2-3 sentences on prioritisation), "blocks": [{"label": string (${mode === "Daily" ? "one block labelled with today's date" : "one block per weekday, e.g. 'Monday'"}), "items": [{"time": string (e.g. "09:00–10:30"), "task": string, "priority": "Urgent & Important" | "Important" | "Urgent" | "Low", "duration": string, "deadline": string, "note": string (short tip)}]}]}`,
+      const r = await askJson<Partial<Plan>>(
+        `You are a productivity coach. Build a realistic ${mode.toLowerCase()} schedule. Prioritise with the Eisenhower matrix (urgent/important). Include short breaks, estimate realistic durations, and suggest a deadline for each task. Use ${mode === "Daily" ? "one block labelled with today's date" : "one block per weekday, e.g. 'Monday'"}. Give every task a time such as "09:00–10:30", a priority of "Urgent & Important", "Important", "Urgent" or "Low", a duration, a deadline and a short tip.`,
         `Today is ${today}. Working hours: ${hours}.\nTasks:\n${tasks}`,
+        PLAN_SCHEMA,
       );
       setPlan({ overview: r.overview ?? "", blocks: (r.blocks ?? []).map((b) => ({ label: b.label ?? "", items: b.items ?? [] })) });
     } catch (e) { setError(e); } finally { setLoading(false); }

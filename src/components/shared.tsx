@@ -1,9 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Copy, Check, AlertCircle, ShieldAlert, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { MissingKeyError } from "@/lib/ai";
 
 export function PageHeader({ title, desc, icon }: { title: string; desc: string; icon: ReactNode }) {
   return (
@@ -42,14 +40,12 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 
 export function ErrorBox({ error }: { error: unknown }) {
   if (!error) return null;
-  const missing = error instanceof MissingKeyError;
   const msg = error instanceof Error ? error.message : "Something went wrong.";
   return (
     <div role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-sm">
       <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
       <div className="min-w-0 flex-1">
         <p>{msg}</p>
-        {missing && <Link to="/settings" className="mt-1 inline-block font-medium text-primary underline">Go to Settings</Link>}
       </div>
     </div>
   );

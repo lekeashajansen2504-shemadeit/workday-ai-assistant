@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
-import { askAI } from "@/lib/ai";
+import { useAI } from "@/lib/ai";
 
 export const Route = createFileRoute("/email")({
   head: () => ({
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/email")({
 const tones = ["Formal", "Friendly", "Persuasive"] as const;
 
 function EmailPage() {
+  const { ask } = useAI();
   const [instructions, setInstructions] = useState("");
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
@@ -35,7 +36,7 @@ function EmailPage() {
   const run = async () => {
     setLoading(true); setError(null);
     try {
-      const text = await askAI(
+      const text = await ask(
         "You are an expert business writer. Write one complete, ready-to-send professional email. Start with a line 'Subject: ...', then a blank line, then the email body with greeting and sign-off. Use plain text, no markdown. Never invent facts beyond what is given; use [placeholders] for missing specifics.",
         `Tone: ${tone}\nRecipient: ${recipient || "not specified"}\nSender name: ${sender || "not specified"}\nInstructions: ${instructions}`,
       );

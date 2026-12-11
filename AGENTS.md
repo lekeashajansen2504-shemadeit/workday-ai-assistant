@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- AI calls go straight from the browser to OpenAI (src/lib/ai.ts) with the user's own key in localStorage: the user explicitly asked for no backend, database or auth.
+- AI calls go through the askLovableAI server function (src/lib/ai.functions.ts) on the Lovable AI gateway; the browser only holds a thin hook (src/lib/ai.ts) and never a key, because the user asked for no database, auth or per-user API key.
 - Shared app layout (sidebar) lives in src/components/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
