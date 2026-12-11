@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { applyPrefs, getPrefs } from "@/lib/preferences";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LayoutDashboard, Mail, NotebookPen, CalendarCheck, Settings, Menu, X, Sparkles } from "lucide-react";
 
@@ -11,6 +12,7 @@ const nav = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  useEffect(() => applyPrefs(getPrefs()), []);
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const side = (

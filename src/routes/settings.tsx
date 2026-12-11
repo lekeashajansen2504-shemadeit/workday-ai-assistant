@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Lock, Settings, Shield, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Bell, LifeBuoy, Lock, Palette, Settings, Shield, ShieldCheck, Sparkles } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { getPrefs, savePrefs, type Prefs, type TextSize } from "@/lib/preferences";
 import { Disclaimer, PageHeader, Panel } from "@/components/shared";
 
 export const Route = createFileRoute("/settings")({
@@ -71,8 +74,8 @@ function SettingsPage() {
             your screen.
           </li>
           <li>
-            The only thing saved in your browser is a small preference that remembers whether the sidebar is open or
-            closed.
+            The only things saved in your browser are your display and notification choices below, plus whether the
+            sidebar is open.
           </li>
           <li>
             Please do not paste anything confidential — passwords, ID or account numbers, client details, health or
@@ -141,7 +144,111 @@ function SettingsPage() {
         </ul>
       </Panel>
 
+      <PrefsPanels />
+
+      <Panel className="mt-6 space-y-4">
+        <PanelTitle icon={<LifeBuoy className="size-5" />} title="Help and support" desc="Quick answers to common questions." />
+        <dl className="space-y-3 text-sm">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <dt className="font-medium">{q}</dt>
+              <dd className="mt-0.5 text-muted-foreground">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      </Panel>
+
       <Disclaimer />
     </div>
+  );
+}
+
+const FAQ: [string, string][] = [
+  ["How do I get the best results?", "Be specific: say who it is for, what you need and any dates or names. Longer, clearer input gives better answers."],
+  ["Can I change what the AI wrote?", "Yes. Every result can be edited right on the page before you copy it."],
+  ["Why did I get an error?", "The AI may be busy or the text too long. Wait a few seconds, shorten your input and try again."],
+  ["Where did my results go?", "Nothing is stored, so refreshing or closing the page clears them. Copy anything you want to keep."],
+  ["Still stuck?", "Contact the app owner and describe which tool you used and what happened. Leave out any private details."],
+];
+
+function PanelTitle({ icon, title, desc }: { icon: ReactNode; title: string; desc: string }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-brand text-primary-foreground shadow-glow">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <h2 className="font-semibold">{title}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+      </div>
+    </div>
+  );
+}
+
+function Row({ id, label, desc, children }: { id: string; label: string; desc: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+      <div className="min-w-0">
+        <label htmlFor={id} className="text-sm font-medium">{label}</label>
+        <p className="text-xs text-muted-foreground">{desc}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+const SIZES: { value: TextSize; label: string }[] = [
+  { value: "small", label: "Small" },
+  { value: "default", label: "Default" },
+  { value: "large", label: "Large" },
+];
+
+function PrefsPanels() {
+  const [prefs, setPrefs] = useState<Prefs | null>(null);
+  useEffect(() => setPrefs(getPrefs()), []);
+  const update = (p: Partial<Prefs>) => {
+    if (!prefs) return;
+    const next = { ...prefs, ...p };
+    setPrefs(next);
+    savePrefs(next);
+  };
+
+  return (
+    <>
+      <Panel className="mt-6 space-y-4">
+        <PanelTitle icon={<Bell className="size-5" />} title="Notifications" desc="Choose which pop-up messages you see." />
+        <Row id="copy-toasts" label="Copy confirmations" desc="Show a short pop-up when text is copied.">
+          <Switch id="copy-toasts" checked={prefs?.copyToasts ?? true} onCheckedChange={(v) => update({ copyToasts: v })} />
+        </Row>
+        <p className="text-xs text-muted-foreground">Error messages always show, so you never miss a problem.</p>
+      </Panel>
+
+      <Panel className="mt-6 space-y-4">
+        <PanelTitle icon={<Palette className="size-5" />} title="Appearance" desc="Make the app comfortable to read." />
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Text size</p>
+          <div className="flex gap-2" role="radiogroup" aria-label="Text size">
+            {SIZES.map((s) => {
+              const on = (prefs?.textSize ?? "default") === s.value;
+              return (
+                <button
+                  key={s.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => update({ textSize: s.value })}
+                  className={`rounded-lg border px-4 py-2 text-sm transition-colors ${on ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <Row id="reduce-motion" label="Reduce animations" desc="Turn off fades and movement across the app.">
+          <Switch id="reduce-motion" checked={prefs?.reduceMotion ?? false} onCheckedChange={(v) => update({ reduceMotion: v })} />
+        </Row>
+      </Panel>
+    </>
   );
 }

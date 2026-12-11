@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Copy, Check, AlertCircle, ShieldAlert, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { getPrefs } from "@/lib/preferences";
 import { Button } from "@/components/ui/button";
 
 export function PageHeader({ title, desc, icon }: { title: string; desc: string; icon: ReactNode }) {
@@ -26,7 +27,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         try {
           await navigator.clipboard.writeText(text);
           setDone(true);
-          toast.success("Copied to clipboard");
+          if (getPrefs().copyToasts) toast.success("Copied to clipboard");
           setTimeout(() => setDone(false), 1500);
         } catch {
           toast.error("Couldn't copy. Select the text and copy manually.");
