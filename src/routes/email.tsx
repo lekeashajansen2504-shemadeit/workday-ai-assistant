@@ -4,7 +4,7 @@ import { Mail } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PageHeader, KeyNotice, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
+import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
 import { askAI } from "@/lib/ai";
 
 export const Route = createFileRoute("/email")({
@@ -46,7 +46,6 @@ function EmailPage() {
   return (
     <div>
       <PageHeader title="Smart Email Generator" desc="Describe what you need to say, pick a tone, and get a polished email." icon={<Mail className="size-6" />} />
-      <KeyNotice />
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">

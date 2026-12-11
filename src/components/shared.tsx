@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Copy, Check, KeyRound, AlertCircle, ShieldAlert, Loader2 } from "lucide-react";
+import { Copy, Check, AlertCircle, ShieldAlert, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { getApiKey, MissingKeyError } from "@/lib/ai";
+import { MissingKeyError } from "@/lib/ai";
 
 export function PageHeader({ title, desc, icon }: { title: string; desc: string; icon: ReactNode }) {
   return (
@@ -37,34 +37,6 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
     >
       {done ? <Check className="size-4" /> : <Copy className="size-4" />} {label}
     </Button>
-  );
-}
-
-export function useHasKey() {
-  const [has, setHas] = useState<boolean | null>(null);
-  useEffect(() => {
-    const check = () => setHas(!!getApiKey());
-    check();
-    window.addEventListener("awpa-key-change", check);
-    window.addEventListener("storage", check);
-    return () => {
-      window.removeEventListener("awpa-key-change", check);
-      window.removeEventListener("storage", check);
-    };
-  }, []);
-  return has;
-}
-
-export function KeyNotice() {
-  const has = useHasKey();
-  if (has !== false) return null;
-  return (
-    <div className="mb-6 flex flex-col gap-3 rounded-xl border border-primary/40 bg-primary/10 p-4 sm:flex-row sm:items-center">
-      <KeyRound className="size-5 shrink-0 text-primary" />
-      <p className="min-w-0 flex-1 text-sm">
-        <strong>No AI key connected.</strong> These tools use real AI and need your own OpenAI API key. Nothing will be generated until you add one.
-      </p>
-    </div>
   );
 }
 

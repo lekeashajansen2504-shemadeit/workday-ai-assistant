@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, NotebookPen, CalendarCheck, ArrowRight } from "lucide-react";
-import { KeyNotice, Disclaimer } from "@/components/shared";
+import { Disclaimer } from "@/components/shared";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +31,6 @@ function Index() {
         <h1 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Get through your workday faster.</h1>
         <p className="mt-3 max-w-xl text-muted-foreground">Three focused AI tools for the work that eats your time: writing emails, making sense of meetings and planning your week.</p>
       </section>
-      <KeyNotice />
       <div className="grid gap-4 md:grid-cols-3">
         {tools.map((t, i) => (
           <Link key={t.to} to={t.to} style={{ animationDelay: `${i * 80}ms` }}

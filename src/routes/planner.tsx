@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { PageHeader, KeyNotice, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
+import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
 import { askAIJson } from "@/lib/ai";
 
 export const Route = createFileRoute("/planner")({
@@ -61,7 +61,6 @@ function PlannerPage() {
   return (
     <div>
       <PageHeader title="AI Task Planner" desc="List your tasks and get a prioritised schedule with realistic time blocks." icon={<CalendarCheck className="size-6" />} />
-      <KeyNotice />
       <Panel className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="tasks">Your tasks (one per line, add any known deadlines)</Label>

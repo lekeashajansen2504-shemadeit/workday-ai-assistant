@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { PageHeader, KeyNotice, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
+import { PageHeader, Panel, GenerateButton, ErrorBox, CopyButton, Disclaimer, LoadingBlock } from "@/components/shared";
 import { askAIJson } from "@/lib/ai";
 
 export const Route = createFileRoute("/meeting")({
@@ -51,7 +51,6 @@ function MeetingPage() {
   return (
     <div>
       <PageHeader title="Meeting Notes Summarizer" desc="Paste your notes or transcript and get a clear summary with decisions and action items." icon={<NotebookPen className="size-6" />} />
-      <KeyNotice />
       <Panel className="space-y-4">
         <Label htmlFor="notes">Meeting notes</Label>
         <Textarea id="notes" rows={10} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Paste your meeting notes here — the longer and messier, the better." />
