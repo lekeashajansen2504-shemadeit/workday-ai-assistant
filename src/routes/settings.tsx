@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bell, LifeBuoy, Lock, Palette, Settings, Shield, ShieldCheck, Sparkles } from "lucide-react";
+import { Bell, BookOpen, Bug, LifeBuoy, Mail, Lock, Palette, Settings, Shield, ShieldCheck, Sparkles } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { getPrefs, savePrefs, type Prefs, type TextSize } from "@/lib/preferences";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { getPrefs, savePrefs, type Prefs, type TextSize, type Theme } from "@/lib/preferences";
 import { Disclaimer, PageHeader, Panel } from "@/components/shared";
 
 export const Route = createFileRoute("/settings")({
@@ -146,17 +148,7 @@ function SettingsPage() {
 
       <PrefsPanels />
 
-      <Panel className="mt-6 space-y-4">
-        <PanelTitle icon={<LifeBuoy className="size-5" />} title="Help and support" desc="Quick answers to common questions." />
-        <dl className="space-y-3 text-sm">
-          {FAQ.map(([q, a]) => (
-            <div key={q}>
-              <dt className="font-medium">{q}</dt>
-              <dd className="mt-0.5 text-muted-foreground">{a}</dd>
-            </div>
-          ))}
-        </dl>
-      </Panel>
+      <HelpPanel />
 
       <Disclaimer />
     </div>
@@ -168,7 +160,6 @@ const FAQ: [string, string][] = [
   ["Can I change what the AI wrote?", "Yes. Every result can be edited right on the page before you copy it."],
   ["Why did I get an error?", "The AI may be busy or the text too long. Wait a few seconds, shorten your input and try again."],
   ["Where did my results go?", "Nothing is stored, so refreshing or closing the page clears them. Copy anything you want to keep."],
-  ["Still stuck?", "Contact the app owner and describe which tool you used and what happened. Leave out any private details."],
 ];
 
 function PanelTitle({ icon, title, desc }: { icon: ReactNode; title: string; desc: string }) {
@@ -217,14 +208,22 @@ function PrefsPanels() {
     <>
       <Panel className="mt-6 space-y-4">
         <PanelTitle icon={<Bell className="size-5" />} title="Notifications" desc="Choose which pop-up messages you see." />
-        <Row id="copy-toasts" label="Copy confirmations" desc="Show a short pop-up when text is copied.">
-          <Switch id="copy-toasts" checked={prefs?.copyToasts ?? true} onCheckedChange={(v) => update({ copyToasts: v })} />
-        </Row>
-        <p className="text-xs text-muted-foreground">Error messages always show, so you never miss a problem.</p>
+        {NOTIFS.map((n) => (
+          <Row key={n.key} id={n.key} label={n.label} desc={n.desc}>
+            <Switch id={n.key} checked={prefs ? prefs[n.key] : true} onCheckedChange={(v) => update({ [n.key]: v })} />
+          </Row>
+        ))}
+        <p className="text-xs text-muted-foreground">Your choices are saved in this browser. Error messages always show, so you never miss a problem.</p>
       </Panel>
 
       <Panel className="mt-6 space-y-4">
         <PanelTitle icon={<Palette className="size-5" />} title="Appearance" desc="Make the app comfortable to read." />
+        <ChoiceGroup
+          label="Theme"
+          options={THEMES}
+          value={prefs?.theme ?? "dark"}
+          onChange={(v) => update({ theme: v })}
+        />
         <div className="space-y-2">
           <p className="text-sm font-medium">Text size</p>
           <div className="flex gap-2" role="radiogroup" aria-label="Text size">
@@ -250,5 +249,100 @@ function PrefsPanels() {
         </Row>
       </Panel>
     </>
+  );
+}
+
+const NOTIFS: { key: "taskReminders" | "meetingReminders" | "deadlineAlerts" | "dailySummary" | "copyToasts"; label: string; desc: string }[] = [
+  { key: "taskReminders", label: "Task reminders", desc: "A nudge when a planned task is about to start." },
+  { key: "meetingReminders", label: "Meeting reminders", desc: "A heads-up before meetings in your plan." },
+  { key: "deadlineAlerts", label: "Upcoming deadlines", desc: "Alerts for deadlines coming up in the next day." },
+  { key: "dailySummary", label: "Daily productivity summary", desc: "A short recap of what you planned and finished." },
+  { key: "copyToasts", label: "Copy confirmations", desc: "Show a short pop-up when text is copied." },
+];
+
+const THEMES: { value: Theme; label: string }[] = [
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "system", label: "System default" },
+];
+
+function ChoiceGroup<T extends string>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium">{label}</p>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label}>
+        {options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={value === o.value}
+            onClick={() => onChange(o.value)}
+            className={`rounded-lg border px-4 py-2 text-sm transition-colors ${value === o.value ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Replace with the real support address.
+const SUPPORT_EMAIL = "support@example.com";
+
+const GUIDE: [string, string][] = [
+  ["Smart Email Generator", "Describe the email, add the recipient and your name, pick Formal, Friendly or Persuasive, then press Generate. Edit the draft and copy it."],
+  ["Meeting Notes Summarizer", "Paste your notes and press Summarise. You get a summary, key decisions and action items with owners and deadlines, all editable."],
+  ["AI Task Planner", "List your tasks, set your working hours, choose Daily or Weekly and generate. Change any time, priority or deadline in the plan."],
+  ["Before you use it", "Read every result, check names and dates, and avoid pasting private information."],
+];
+
+function SupportForm({ id, label, placeholder, subject, button, icon }: { id: string; label: string; placeholder: string; subject: string; button: string; icon: ReactNode }) {
+  const [text, setText] = useState("");
+  const href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="flex items-center gap-2 text-sm font-medium">{icon}{label}</label>
+      <Textarea id={id} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} />
+      <Button asChild variant="secondary" size="sm" className={text.trim() ? "" : "pointer-events-none opacity-50"}>
+        <a href={href} aria-disabled={!text.trim()}>{button}</a>
+      </Button>
+    </div>
+  );
+}
+
+function HelpPanel() {
+  return (
+    <Panel className="mt-6 space-y-6">
+      <PanelTitle icon={<LifeBuoy className="size-5" />} title="Help and support" desc="Guides, answers and ways to reach us." />
+
+      <section className="space-y-3">
+        <h3 className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="size-4 text-primary" />Application guide</h3>
+        <ol className="space-y-2 text-sm">
+          {GUIDE.map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+              <span className="grid size-6 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">{i + 1}</span>
+              <div className="min-w-0"><p className="font-medium">{t}</p><p className="text-muted-foreground">{d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="text-sm font-semibold">FAQs</h3>
+        <dl className="space-y-3 text-sm">
+          {FAQ.map(([q, a]) => (
+            <div key={q}><dt className="font-medium">{q}</dt><dd className="mt-0.5 text-muted-foreground">{a}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="grid gap-6 sm:grid-cols-2">
+        <SupportForm id="contact" icon={<Mail className="size-4 text-primary" />} label="Contact support" placeholder="How can we help?" subject="Support request" button="Email support" />
+        <SupportForm id="report" icon={<Bug className="size-4 text-primary" />} label="Report a problem" placeholder="Which tool, what you did, and what went wrong. No private details." subject="Problem report" button="Send report" />
+      </section>
+      <p className="text-xs text-muted-foreground">Both open your email app with your message ready to send to {SUPPORT_EMAIL}.</p>
+    </Panel>
   );
 }

@@ -12,7 +12,13 @@ const nav = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
-  useEffect(() => applyPrefs(getPrefs()), []);
+  useEffect(() => {
+    applyPrefs(getPrefs());
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyPrefs(getPrefs());
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const side = (
