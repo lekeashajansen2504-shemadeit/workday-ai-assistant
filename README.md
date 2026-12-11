@@ -1,82 +1,150 @@
-# Workday AI Assistant
 
-Build a modern, responsive SaaS web application called AI Workplace Productivity Assistant.
 
-Create a professional dashboard with a dark pink (#C2185B), charcoal (#1C1C1E), and black (#0D0D0F) colour scheme. Use clean typography, modern cards, subtle animations, and sidebar navigation.
+# AI Workplace Productivity Assistant
 
-Include these 3 fully functional AI tools:
+## 1. Project Overview
 
-1. Smart Email Generator
+The **AI Workplace Productivity Assistant** is a modern, responsive SaaS web application designed to help professionals improve workplace efficiency through Artificial Intelligence (AI).
 
-Generate personalised professional emails from user instructions.
+The application provides three AI-powered productivity tools that simplify everyday workplace activities, improve communication, organise meeting information and support effective task management.
 
-Tone options: Formal, Friendly, Persuasive.
+The project focuses on making workplace tasks easier, faster and more organised through a simple and user-friendly dashboard.
 
-Allow users to edit and copy generated emails.
+## 2. Features Implemented
 
-2. Meeting Notes Summarizer
+### Smart Email Generator
+- Generates personalised professional emails using user instructions.
+- Supports three communication tones:
+  - Formal
+  - Friendly
+  - Persuasive
+- Allows users to edit generated emails.
+- Includes copy-to-clipboard functionality.
 
-Accept lengthy meeting notes.
+### Meeting Notes Summarizer
+- Accepts lengthy meeting notes.
+- Generates clear and structured AI summaries.
+- Extracts key meeting decisions.
+- Identifies action items and responsible persons.
+- Highlights deadlines.
+- Allows users to edit and copy generated summaries.
 
-Generate clear, meaningful AI summaries.
+### AI Task Planner
+- Generates daily and weekly schedules.
+- Prioritises tasks according to urgency and importance.
+- Suggests realistic deadlines and time allocations.
+- Allows users to edit generated schedules.
 
-Extract key decisions, action items, responsible persons, and deadlines.
+### Additional Features
+- Modern SaaS dashboard interface.
+- Sidebar navigation.
+- Responsive desktop and mobile design.
+- Dark pink, charcoal and black colour scheme.
+- Editable AI-generated content.
+- Loading indicators and error handling.
+- Responsible AI disclaimer.
 
-Allow editing and copying results.
+## 3. Technologies and Tools Used
 
-3. AI Task Planner
+| Technology / Tool | Purpose |
+|---|---|
+| Lovable AI | Application development and UI generation |
+| React | Frontend application framework |
+| TypeScript | Application development |
+| Tailwind CSS | Styling and responsive design |
+| Vite | Development and build tool |
+| AI API | Generating intelligent responses |
+| GitHub | Source code management and version control |
 
-Generate daily and weekly schedules from user-provided tasks.
+*Note: Confirm the technologies against the actual project dependencies before submission.*
 
-Prioritise tasks by urgency and importance.
+## 4. Design and Colour Scheme
 
-Suggest realistic deadlines and time allocations.
+The application uses a modern and professional SaaS design.
 
-Allow users to edit their schedules.
+| Colour | Hex Code | Usage |
+|---|---|---|
+| Dark Pink | #C2185B | Primary accent colour |
+| Charcoal | #1C1C1E | Cards and dashboard elements |
+| Black | #0D0D0F | Main background |
 
-AI FUNCTIONALITY – IMPORTANT
+## 5. Setup Instructions
 
-Use genuine AI-generated responses, not hardcoded, static, or generic templates.
+### Prerequisites
+- Node.js installed.
+- npm package manager.
+- A code editor such as Visual Studio Code.
+- An AI API key for AI functionality.
 
-Connect directly to an AI API from the frontend without creating a backend.
+### Installation
 
-Keep API configuration simple and suitable for a beginner.
+**Step 1: Clone the repository**
 
-Do not use a database, authentication, server, or backend.
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-If no API key is configured, clearly explain how to connect one instead of displaying fake AI responses.
+**Step 2: Navigate to the project folder**
 
-DESIGN & EXPERIENCE
+```bash
+cd ai-workplace-productivity-assistant
+```
 
-Professional SaaS dashboard with functional sidebar navigation.
+**Step 3: Install dependencies**
 
-Responsive desktop and mobile layouts.
+```bash
+npm install
+```
 
-Editable outputs, copy buttons, loading indicators, and clear error messages.
+**Step 4: Configure AI API**
 
-Consistent dark pink and charcoal styling across all tools.
+Configure your chosen AI provider and API key according to the application's AI integration instructions.
 
-Include a responsible AI disclaimer reminding users to review AI-generated content.
+If using environment variables, create a `.env` file with the required configuration.
 
-Keep the application lightweight, fully functional, visually polished, and simple to use. Prioritise implementing all three tools over unnecessary features.
+**Step 5: Start the development server**
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5951fa9f-380e-47c6-8df4-bdfd4d2285df).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
 npm run dev
 ```
+
+**Step 6: Open the application**
+
+Open the local development URL displayed in your terminal to access the application.
+
+## 6. AI Integration
+
+The application uses an AI API to generate responses based on user-provided information and structured prompts.
+
+AI functionality supports:
+- Professional email generation.
+- Meeting notes summarisation.
+- Intelligent task planning and prioritisation.
+
+**Important:** The application does not require a custom database or backend. However, exposing a private AI API key directly in frontend code is not secure. For production use, a secure server-side API integration is recommended.
+
+## 7. Responsible AI
+
+AI-generated content should always be reviewed before being used or shared in a professional environment.
+
+Users remain responsible for verifying the accuracy of generated emails, meeting summaries, decisions, deadlines and task schedules.
+
+## 8. Team Members
+
+- **Lekeasha Jansen** – Project Developer
+
+## 9. Project Purpose
+
+This project demonstrates how Artificial Intelligence can support workplace productivity by reducing repetitive administrative tasks, improving professional communication, simplifying meeting documentation and helping individuals manage their time effectively.
+
+---
+
+**Project Name:** AI Workplace Productivity Assistant
+
+**Category:** Artificial Intelligence / Workplace Productivity
+
+**Development Platform:** Lovable AI
+
+**Repository:** GitHub : https://daily-deskwork-sidekick.lovable.app/
+
+*Developed to make everyday workplace tasks smarter, simpler and more efficient.*
