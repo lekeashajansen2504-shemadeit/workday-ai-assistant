@@ -64,7 +64,6 @@ export function KeyNotice() {
       <p className="min-w-0 flex-1 text-sm">
         <strong>No AI key connected.</strong> These tools use real AI and need your own OpenAI API key. Nothing will be generated until you add one.
       </p>
-      <Button asChild size="sm"><Link to="/settings">Connect API key</Link></Button>
     </div>
   );
 }
