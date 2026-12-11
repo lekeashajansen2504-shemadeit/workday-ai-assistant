@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI calls go straight from the browser to OpenAI (src/lib/ai.ts) with the user's own key in localStorage: the user explicitly asked for no backend, database or auth.
+- Shared app layout (sidebar) lives in src/components/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
